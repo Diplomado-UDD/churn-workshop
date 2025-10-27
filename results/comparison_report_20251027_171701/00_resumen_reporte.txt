@@ -1,0 +1,112 @@
+
+REPORTE DE COMPARACIÓN DE PREDICCIÓN DE CHURN
+Basado en Reglas vs Machine Learning
+
+Generado: 2025-10-27 17:17:04
+
+════════════════════════════════════════════════════════════════════════════════
+ESTADÍSTICAS GENERALES
+════════════════════════════════════════════════════════════════════════════════
+
+Total de Clientes Analizados: 1,000
+
+
+Churn REAL (Ground Truth del modelo de 6 factores):
+  • Con Churn: 321 (32.10%)
+  • Retenidos: 679 (67.90%)
+
+Predicciones Basadas en Reglas:
+  • Con Churn: 201 (20.10%)
+  • Retenidos: 799 (79.90%)
+
+Predicciones Basadas en ML:
+  • Con Churn: 308 (30.80%)
+  • Retenidos: 692 (69.20%)
+
+════════════════════════════════════════════════════════════════════════════════
+ANÁLISIS DE CONCORDANCIA
+════════════════════════════════════════════════════════════════════════════════
+
+Tasa de Concordancia General: 70.90%
+
+Concordancias: 709 clientes
+Discrepancias: 291 clientes
+
+Desglose de Discrepancias:
+  • Regla dice CHURN, ML dice SIN CHURN: 92 clientes
+    - Probabilidad ML promedio: 0.156
+
+  • Regla dice SIN CHURN, ML dice CHURN: 199 clientes
+    - Probabilidad ML promedio: 0.854
+
+════════════════════════════════════════════════════════════════════════════════
+ANÁLISIS DE CONDICIONES DE REGLA
+════════════════════════════════════════════════════════════════════════════════
+
+Condición 1 (días_activos_mensuales < 3):
+  • Cumplida: 237 clientes (23.70%)
+  • No cumplida: 763 clientes (76.30%)
+
+Condición 2 (último_login_días_atrás > 30):
+  • Cumplida: 388 clientes (38.80%)
+  • No cumplida: 612 clientes (61.20%)
+
+Ambas Condiciones:
+  • Ambas cumplidas (CHURN): 201 clientes
+  • Solo condición 1: 36 clientes
+  • Solo condición 2: 187 clientes
+  • Ninguna cumplida: 576 clientes
+
+════════════════════════════════════════════════════════════════════════════════
+ANÁLISIS DE PROBABILIDAD ML
+════════════════════════════════════════════════════════════════════════════════
+
+Estadísticas de Probabilidad de Churn ML:
+
+Para Clientes con CHURN según Regla:
+  • Media: 0.557
+  • Mediana: 0.666
+  • Desv. Est.: 0.385
+  • Mínimo: 0.029
+  • Máximo: 0.993
+
+Para Clientes RETENIDOS según Regla:
+  • Media: 0.297
+  • Mediana: 0.129
+  • Desv. Est.: 0.336
+  • Mínimo: 0.002
+  • Máximo: 0.976
+
+Distribución de Nivel de Riesgo ML:
+  • Riesgo Alto: 296 clientes (29.60%)
+  • Riesgo Medio: 58 clientes (5.80%)
+  • Riesgo Bajo: 646 clientes (64.60%)
+
+════════════════════════════════════════════════════════════════════════════════
+HALLAZGOS CLAVE
+════════════════════════════════════════════════════════════════════════════════
+
+1. Concordancia: Las predicciones basadas en reglas y ML concuerdan 70.9% del tiempo.
+      → 291 casos de discrepancia requieren investigación.
+
+2. Simplicidad de Regla: La regla de 2 factores (201 con churn)
+   proporciona una línea base transparente para comparación.
+
+3. Confianza de ML: Los puntajes de probabilidad ML van de 0.002 a 0.993,
+   proporcionando evaluación de riesgo granular más allá de clasificación binaria.
+
+4. Uso de Características: La regla usa 2 características (días activos, último login) mientras que ML
+   considera todas las 14 características.
+
+════════════════════════════════════════════════════════════════════════════════
+RECOMENDACIONES
+════════════════════════════════════════════════════════════════════════════════
+
+✓ Usar enfoque basado en reglas para evaluaciones baseline rápidas y explicables
+✓ Usar probabilidades ML para priorizar acercamiento (mayor riesgo primero)
+✓ Investigar casos de discrepancia para potencial refinamiento de reglas
+✓ Considerar enfoque híbrido: regla para transparencia + ML para matiz
+
+════════════════════════════════════════════════════════════════════════════════
+
+Reporte generado por: comparison_report.py
